@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-bg text-ink font-body antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-display;
+}
+
+::selection {
+  @apply bg-primary-200 text-primary-900;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #FDEFF3;
+}
+::-webkit-scrollbar-thumb {
+  background: #E75480;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B12551;
+}
+
+@layer components {
+  .btn-gradient {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-brand text-white font-semibold px-7 py-3.5 shadow-soft transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary text-primary font-semibold px-7 py-3.5 transition-all duration-300 hover:bg-primary hover:text-white;
+  }
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-primary-50 text-primary-600 px-5 py-2 text-xs sm:text-sm font-bold tracking-wide uppercase font-display;
+  }
+  .card {
+    @apply bg-white rounded-3xl shadow-softer border border-primary-50;
+  }
+  .glass {
+    @apply bg-white/60 backdrop-blur-xl border border-white/60 shadow-glass;
+  }
+}
